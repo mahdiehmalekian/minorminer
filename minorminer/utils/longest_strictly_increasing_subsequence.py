@@ -54,7 +54,7 @@ links back from the last pile reconstructs the subsequence.
 
 Runs in O(n log n) for the forward pass; reconstruction is O(length).
 
-Implementation notes for reviewers:
+Implementation notes:
   * We don't store whole piles -- only, per pile, the index of its current
     (smallest-seen) top value. The binary search dereferences that index into
     `sequence` to compare values (a hand-rolled search over the tops, whose
@@ -82,8 +82,8 @@ def longest_strictly_increasing_subsequence(
     """Find a longest strictly-increasing subsequence of `sequence`.
 
     Args:
-        sequence: the input values. The elements MUST be mutually comparable --
-            they need to support `<` and `>=` against one another (a total order),
+        sequence: The input values. The elements MUST be mutually comparable --
+            they need to support ``<`` and ``>=`` against one another (a total order),
             since the algorithm compares them directly. Ints, floats, and tuples
             all satisfy this.
 
@@ -95,13 +95,12 @@ def longest_strictly_increasing_subsequence(
           * indices: maps each position in `subsequence` to the index it came
             from in `sequence`, so sequence[indices[i]] == subsequence[i].
     """
-    n = len(sequence)
 
     # For each value, the index of the value that precedes it in the growing
     # subsequence (the top of the pile just to its left when it was placed).
     # -1 means "nothing precedes it". Following these links back reconstructs
-    # the subsequence. Indexed by position in `sequence` (0..n-1).
-    predecessor = [-1] * n
+    # the subsequence. Indexed by position in `sequence` (0..len(sequence)-1).
+    predecessor = [-1] * len(sequence)
 
     # Per pile length, the index (into `sequence`) of that pile's current top --
     # the smallest top value we've been able to achieve for a subsequence of
@@ -110,8 +109,7 @@ def longest_strictly_increasing_subsequence(
 
     pile_count = 0
 
-    for i in range(n):
-        value = sequence[i]
+    for i, value in enumerate(sequence):
 
         # Find the pile this value belongs on: the leftmost pile (1..pile_count)
         # whose top value is >= value. Because the comparison is ">=", equal
