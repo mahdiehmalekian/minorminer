@@ -17,7 +17,7 @@
 import unittest
 from parameterized import parameterized
 
-from minorminer.utils import longest_strictly_increasing_subsequence as lsis
+from minorminer.utils._clique import longest_strictly_increasing_subsequence as lsis
 
 
 class TestLongestStrictlyIncreasingSubsequence(unittest.TestCase):
