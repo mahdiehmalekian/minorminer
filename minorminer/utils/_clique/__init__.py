@@ -1,4 +1,4 @@
-# Copyright 2026 D-Wave Systems Inc.
+# Copyright 2026 D-Wave
 #
 #    Licensed under the Apache License, Version 2.0 (the "License");
 #    you may not use this file except in compliance with the License.
@@ -12,4 +12,6 @@
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
 
+
+from minorminer.utils._clique.maximum_bipartite_matching import maximum_bipartite_matching
 from minorminer.utils._clique.longest_strictly_increasing_subsequence import *
